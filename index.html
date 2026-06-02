@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#ede8de" />
+    <title>今日气压签</title>
+    <link rel="stylesheet" href="./src/styles/app.css" />
+  </head>
+  <body>
+    <div class="ambient ambient-one"></div>
+    <div class="ambient ambient-two"></div>
+    <header class="site-header">
+      <div>
+        <p class="eyebrow">WEATHER MOOD NOTE</p>
+        <h1>今日气压签</h1>
+        <p class="subtitle">把天气折成一张，适合分享的小纸片。</p>
+      </div>
+      <button class="icon-button" id="modeButton" aria-label="切换明暗主题">夜</button>
+    </header>
+    <main class="workspace">
+      <section class="editor glass-panel">
+        <div class="section-heading">
+          <span>01</span>
+          <div>
+            <h2>今天是什么天气？</h2>
+            <p>选一个最接近此刻的天空。</p>
+          </div>
+        </div>
+        <div class="weather-grid" id="weatherGrid"></div>
+        <label class="custom-field">
+          <span>或者写下自己的天气</span>
+          <input id="customWeather" maxlength="8" placeholder="例如：晒晒的、雨后放晴" />
+        </label>
+
+        <div class="control-row">
+          <label class="temperature-field">
+            <span>当前温度</span>
+            <div><input id="temperatureInput" type="number" min="-30" max="50" value="22" /><b>°C</b></div>
+          </label>
+          <label class="ratio-field">
+            <span>卡片比例</span>
+            <select id="ratioSelect">
+              <option value="square">1:1 方形</option>
+              <option value="portrait">3:4 竖版</option>
+              <option value="story">9:16 长图</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="section-heading compact">
+          <span>02</span>
+          <div>
+            <h2>放一张喜欢的小图</h2>
+            <p>不选也没关系，留白也很好看。</p>
+          </div>
+        </div>
+        <div class="character-grid" id="characterGrid"></div>
+        <div class="upload-row">
+          <label class="upload-button">
+            <input id="uploadInput" type="file" accept="image/png,image/jpeg,image/webp" />
+            <span>＋ 上传自己的图片</span>
+          </label>
+          <label class="toggle">
+            <input id="showCharacter" type="checkbox" checked />
+            <span>放进卡片</span>
+          </label>
+        </div>
+
+        <div class="section-heading compact">
+          <span>03</span>
+          <div>
+            <h2>再调一点气氛</h2>
+            <p>主题会跟着天气自动变化，也可以手动换。</p>
+          </div>
+        </div>
+        <div class="theme-grid" id="themeGrid"></div>
+      </section>
+
+      <section class="preview-column">
+        <div class="preview-topline">
+          <div>
+            <p class="eyebrow">LIVE PREVIEW</p>
+            <h2>朋友圈预览</h2>
+          </div>
+          <span class="live-dot">实时</span>
+        </div>
+        <div class="card-stage">
+          <article class="mood-card square" id="moodCard">
+            <div class="card-glow"></div>
+            <div class="noise"></div>
+            <div class="photo-atmosphere" id="photoAtmosphere">
+              <img id="photoBackground" alt="" />
+            </div>
+            <div class="weather-motion" id="weatherMotion" aria-hidden="true"></div>
+            <div class="decor-layer" id="decorLayer"></div>
+            <div class="card-top">
+              <p class="card-brand">TODAY'S AIR NOTE</p>
+              <p class="card-date" id="cardDate"></p>
+            </div>
+            <div class="weather-art-wrap">
+              <div class="weather-orbit"></div>
+              <img class="weather-art" id="weatherArt" alt="天气插画" />
+            </div>
+            <div class="weather-lockup">
+              <p class="weather-name" id="weatherName">晴天</p>
+              <p class="temperature" id="temperature">22<span>°C</span></p>
+            </div>
+            <div class="copy-block">
+              <p class="copy-label">A SMALL MOOD NOTE</p>
+              <h3 id="moodCopy">太阳没有催我积极，只是把心情照亮了一点。</h3>
+              <p class="suggestion" id="suggestion">今日宜：晒一会儿太阳，买一束小花。</p>
+            </div>
+            <div class="character-frame" id="characterFrame">
+              <img id="characterImage" alt="卡片小图" />
+            </div>
+            <div class="meta-list" id="metaList"></div>
+            <p class="card-footer">KEEP IT SOFT · KEEP IT REAL</p>
+          </article>
+        </div>
+        <div class="action-grid">
+          <button class="primary-button" id="generateButton">生成新卡片</button>
+          <button class="secondary-button" id="refreshButton">换一句</button>
+          <button class="secondary-button" id="copyButton">复制文案</button>
+          <button class="dark-button" id="exportButton">保存 / 分享 PNG</button>
+        </div>
+        <p class="mobile-save-tip">手机端：点击保存后，在系统面板中选择“存储图像”或“保存到相册”。</p>
+        <p class="status" id="status" aria-live="polite"></p>
+      </section>
+    </main>
+    <footer>纯前端静态生成 · 图片只在你的浏览器里处理</footer>
+    <script type="module" src="./src/app.js"></script>
+  </body>
+</html>
